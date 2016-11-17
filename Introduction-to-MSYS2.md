@@ -5,7 +5,14 @@ The name is a contraction of **Minimal SYStem 2**, and aims to provide support t
 
 ## What is MinGW?
 
-MinGW (Minimalist GNU for Windows), formerly mingw32, is a free and open source software development environment for creating Microsoft Windows applications. MSYS2 is based on MinGW.
+MinGW (Minimalist GNU for Windows), formerly mingw32, is a free and open source software development environment for creating Microsoft Windows applications. It includes among others:
+* a port of the GNU Compiler Collection (GCC), 
+* GNU Binutils for Windows (assembler, linker, archive manager), 
+* a Windows native build of the GNU Project's GNU Debugger, 
+* a set of freely distributable Windows specific header files and static import libraries which enable the use of the Windows API,
+* and miscellaneous utilities.
+
+MSYS2 is built on MinGW.
 
 ## What is a MINGW package?
 
