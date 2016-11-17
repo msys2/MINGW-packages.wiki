@@ -12,11 +12,21 @@ Every subsystem has an associated "shell", which is essentially a set of environ
 
 MSYS2 and all its subsystems know how to understand POSIX conventions like paths (`/usr/bin/`, `/etc`) as well as special devices like `/dev/null`, `/dev/clipboard`, etc and many other things. As a result of this interoperability between POSIX conventions and Windows it is possible to use a Unix like path `/home/joe/` and pass it to a Windows program and it will still work.
 
+## Shells
+
+Every subsystem has an associated "shell", which you can find at the Start menu after installing MSYS2. Each "shell" are essentially a set of environment variables that allow the subsystems to co-operate properly. These shells can be invoked using scripts in the MSYS2 installation directory or using the shortcuts in the Windows Start menu. The scripts set the MSYSTEM variable and start a **mintty** terminal emulator with bash. Bash in turn sources `/etc/profile` which sets the environment depending on the value of MSYSTEM
+
+## PATH
+
+For optimal using of the different shells, keep your PATH environment variable clean, and try to remove as many entries from PATH as you can, ideally only leaving something like `C:\Windows\system32`. Mixing in programs from other MSYS2 installations, Cygwin installations or compiler toolchains is not supported and will probably break things in unexpected ways. Do not have these things in PATH when running MSYS2 unless you know exactly what you're doing.
+
 ## Managing packages
 
 For package management system MSYS2 uses a port of Arch Linux's **pacman**. This brings many powerful features such as dependency resolution and simple complete system upgrades, as well as providing the build system (`makepkg-mingw`) - which is used to make these packages.
 
 Both 32-bit and 64-bit are supported.
+
+For more information how to use pacman see the [pacman - Archwiki](https://wiki.archlinux.org/index.php/pacman)
 
 ## Porting existing software
 
