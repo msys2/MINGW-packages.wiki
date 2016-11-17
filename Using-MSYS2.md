@@ -8,7 +8,11 @@ The **mingw32** and **mingw64** subsystems provide native Windows programs and a
 
 Every subsystem has an associated "shell", which is essentially a set of environment variables that allow the subsystems to co-operate properly. These shells can be invoked using scripts in the MSYS2 installation directory or shortcuts in the Start menu. The scripts set the `MSYSTEM` variable and start a terminal emulator with bash. Bash in turn sources `/etc/profile` which sets the environment depending on the value of `MSYSTEM`.
 
-## Using pacman
+## Managing packages
+
+We wanted a package management system to provide easy installation of packages, and ported Arch Linux's **Pacman**. This brings many powerful features such as dependency resolution and simple complete system upgrades, as well as providing the build system (`makepkg-mingw`) - which is used to make these packages.
+
+Both 32 and 64-bit are supported.
 
 ## Porting existing software
 
