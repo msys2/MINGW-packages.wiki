@@ -4,5 +4,5 @@
 ## Creating MINGW packages
 ### Guidelines
 ### Best practices
-## List of MINGW packages
+## [List of MINGW packages] (https://github.com/Alexpux/MINGW-packages/wiki/Packages)
 
