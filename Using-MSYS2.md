@@ -20,6 +20,23 @@ Every subsystem has an associated "shell", which you can find at the Start menu 
 
 For optimal using of the different shells, keep your PATH environment variable clean, and try to remove as many entries from PATH as you can, ideally only leaving something like `C:\Windows\system32`. Mixing in programs from other MSYS2 installations, Cygwin installations or compiler toolchains is not supported and will probably break things in unexpected ways. Do not have these things in PATH when running MSYS2 unless you know exactly what you're doing.
 
+## Virtual filesystem
+
+After you install MSYS2 and start a shell, you will see the following virtual filesystem, located under your installation folder:
+
+The virtual filesystem contains:
+
+| Paths                                             | Contents                        |
+| ------------------------------------------------- | ------------------------------- |
+| /msys2.exe, /mingw32.exe /mingw64.exe             | shell entry points              |
+| /bin, /dev, /opt, /proc, /tmp, /var               | essential POSIX stuff           |
+| /home                                             | home directories                |
+| /etc, /usr                                        | msys2 subsystem                 |
+| /mingw32, /mingw64                                | mingw32 and mingw64 subsystems (after you install packages) |
+| /c, /d, ...                                       | mount points for Windows drives |
+| /maintenancetool.*, InstallationLog.txt           | MSYS2 installer files           |
+
+
 ## Managing packages
 
 For package management system MSYS2 uses a port of Arch Linux's **pacman**. This brings many powerful features such as dependency resolution and simple complete system upgrades, as well as providing the build system (`makepkg-mingw`) - which is used to make these packages.
