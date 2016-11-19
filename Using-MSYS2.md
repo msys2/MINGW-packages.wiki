@@ -2,11 +2,9 @@
 
 MSYS2 consists of three subsystems and their corresponding package repositories, **msys2**, **mingw32**, and **mingw64**.
 
-The **msys2** subsystem provides an emulated mostly-POSIX-compliant environment for building software, package management, and shell scripting. These programs live in a virtual single-root filesystem (the root is the MSYS2 installation directory). Some effort is made to have the programs work well with native Windows programs, but it's not seamless.
+The **msys2** subsystem provides an emulated mostly-POSIX-compliant environment for building software, package management, and shell scripting. These programs live in a virtual single-root file system (the root is the MSYS2 installation directory). Some effort is made to have the programs work well with native Windows programs, but it's not seamless.
 
 The **mingw32** and **mingw64** subsystems provide native Windows programs and are the main focus of the project. These programs are built to co-operate well with other Windows programs, independently of the other subsystems. You can use them to build 32-bit and 64-bit binaries
-
-Every subsystem has an associated "shell", which is essentially a set of environment variables that allow the subsystems to co-operate properly. These shells can be invoked using scripts in the MSYS2 installation directory or shortcuts in the Start menu. The scripts set the `MSYSTEM` variable and start a terminal emulator with bash. Bash in turn sources `/etc/profile` which sets the environment depending on the value of `MSYSTEM`.
 
 ## Handling POSIX conventions
 
@@ -20,11 +18,11 @@ Every subsystem has an associated "shell", which you can find at the Start menu 
 
 For optimal using of the different shells, keep your PATH environment variable clean, and try to remove as many entries from PATH as you can, ideally only leaving something like `C:\Windows\system32`. Mixing in programs from other MSYS2 installations, Cygwin installations or compiler toolchains is not supported and will probably break things in unexpected ways. Do not have these things in PATH when running MSYS2 unless you know exactly what you're doing.
 
-## Virtual filesystem
+## Virtual file system
 
-After you install MSYS2 and start a shell, you will see the following virtual filesystem, located under your installation folder:
+After you install MSYS2 and start a shell, you will see the following virtual file system, located under your installation folder:
 
-The virtual filesystem contains:
+The virtual file system contains:
 
 | Paths                                             | Contents                        |
 | ------------------------------------------------- | ------------------------------- |
@@ -45,8 +43,7 @@ Both 32-bit and 64-bit are supported.
 
 For more information how to use pacman see the [pacman - Archwiki](https://wiki.archlinux.org/index.php/pacman)
 
-## Porting existing software
+## Which subsystem to use for which purpose?
+Use **msys2** shell for running `pacman`, `makepkg`, `makepkg-mingw `and for building POSIX-dependent software that you don't intend to distribute.
 
-## Troubleshooting
-
-## Submitting issues
+Use **mingw32** and **mingw64** shells for building native Windows software and other tasks.
