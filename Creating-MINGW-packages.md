@@ -18,10 +18,26 @@ When looking for **msys2** packages or deciding to create a new one, keep in min
 
 In other words, if a program is needed to build native software, but is itself hard to port, it can be made into a msys2 package. Anything else needs to be done as a **mingw32** package or vetted individually.
 
+## Coding guidelines
+When creating a PKGBUILD file, use 2 spaces for each tab:
+
+`expand -t 2 PKGBUILD > PKGBUILD.new; mv PKGBUILD.new PKGBUILD`
+
+When creating a patch file, use the following naming convention to name the patch file:
+
+`[###] - [package name and version] - [What package is fixing].patch`
+
+Where
+
+* `[###]` a sequence number, starting from 001
+* `[What package is fixing]` describes what is exactly the patch is fixing. If multiple fixes are included, its OK to omit this part 
+
 ## Porting existing software
 
 ### Compiling under mingw subsystem
 ### Creating PKGBUILD file
+### Creating patch file(s)
+### Submitting changes to upstream projects
 ### Inspecting the resulted package
 ### Testing the installed package
 ### Testing with CI
