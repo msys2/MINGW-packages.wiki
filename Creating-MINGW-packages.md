@@ -1,5 +1,5 @@
-## Recipes
-Packages for **mingw32**, **mingw64** and **msys2** environments are built from recipes. A recipe is is file which describe how to build, package and install a given software.
+## Package recipes
+Packages for **mingw32**, **mingw64** and **msys2** environments are built from recipes. A recipe is a file which describe how to build, package and install a given software.
 
 In the simplest form it is a single file called **PKGBUILD** file, which contains metadata for the package, a specification where the source for the given software can be found, and a few lines of code which when executed builds the binary software for the selected environment. For more complex cases it contains also install scripts or a number of patch files which are needed to be applied on the released version of the upstream software in order to be able to compile and work in the given environment.
 
@@ -16,20 +16,23 @@ When looking for **msys2** packages or deciding to create a new one, keep in min
 - random, highly useful stuff: `mc`, `ssh`, `rsync`, `lftp`, ...
 - dependencies of these packages
 
-In other words, if a program is needed to build native software, but is itself hard to port, it can be made into a msys2 package. Anything else needs to be done as a **mingw32** package or vetted individually.
+In other words, if a program is needed to build native software, but is itself hard to port, it can be made into a **msys2** package. 
+
+Anything else needs to be done as a **mingw64** and **mingw32** package or vetted individually.
 
 ## Coding guidelines
 When creating a PKGBUILD file, use 2 spaces for each tab:
 
 `expand -t 2 PKGBUILD > PKGBUILD.new; mv PKGBUILD.new PKGBUILD`
 
-When creating a patch file, use the following naming convention to name the patch file:
+When creating a patch file, you can use the following naming convention to name the patch file:
 
 `[###] - [package name and version] - [What package is fixing].patch`
 
 Where
 
 * `[###]` a sequence number, starting from 001
+* `[package name and version]`, to which the patch is to be applied 
 * `[What package is fixing]` describes what is exactly the patch is fixing. If multiple fixes are included, its OK to omit this part 
 
 ## Porting existing software
@@ -38,9 +41,11 @@ Where
 ### Creating PKGBUILD file
 ### Creating patch file(s)
 ### Submitting changes to upstream projects
-### Inspecting the resulted package
+### Inspecting the built package
+### Installing the package
 ### Testing the installed package
 ### Testing with CI
+### Creating PR to the repository
 
 ## Common issues and their solution
 
@@ -48,6 +53,8 @@ Where
 ### Install scripts
 ### CMAKE style compile
 ### Autotools style compile
+
+## Example
 
 ## Troubleshooting
 
