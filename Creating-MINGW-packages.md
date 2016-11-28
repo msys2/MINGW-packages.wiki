@@ -35,17 +35,60 @@ Where
 * `[package name and version]`, to which the patch is to be applied 
 * `[What package is fixing]` describes what is exactly the patch is fixing. If multiple fixes are included, its OK to omit this part 
 
-## Porting existing software
+## Building packages
+### Package creating process
+Creating a package follows the following process:
 
-### Compiling under mingw subsystem
+1. Create/port software and compile it in mingw32 or mingw64 subsystem
+
+2. Test the functionality
+
+3. Prepare a PKGBUILD recipe file which describes the compile process and provides metadata to the package
+
+4. Build the package
+
+5. Install the package locally
+
+6. Test the installed package
+
+7. Commit the new package recipe to the MINGW-packages repository
+
+8. Check CI results
+
+### Create/port software and compile it in **mingw32** or **mingw64** subsystem
+In order to be able to compile a software or build a package you need to install basic packages, as the MSYS2 install does not contain build tools. 
+
+The core packages groups you need to install if you wish to build from PKGBUILDs are:
+- `base-devel` for any building
+- `msys2-devel` for building msys2 packages
+- `mingw-w64-i686-toolchain` for building mingw32 packages
+- `mingw-w64-x86_64-toolchain` for building mingw64 packages
+
+Note that -- contrary to what you might expect -- `base-devel` doesn't contain `gcc` nor `binutils`.
+
 ### Creating PKGBUILD file
 ### Creating patch file(s)
-### Submitting changes to upstream projects
+### Build the package
+The build system part of pacman is called `makepkg` for **msys2** and `makepkg-mingw` for **mingw32** and **mingw64**. You execute `makepkg*` from a folder containing, at minimum, a `PKGBUILD` file. Both `makepkg*` and `PKGBUILD` are shell scripts. `PKGBUILD` provides some shell functions, variables and arrays that are used by `makepkg*`. `makepkg-mingw` is a simple wrapper which calls `makepkg` twice, once with specialised environment to do the 32-bit build and once for 64-bit.
+
 ### Inspecting the built package
-### Installing the package
-### Testing the installed package
+After a successful build, inspect all the artifacts in the pkg subfolder. Make sure here you can find all the files which supposed to be distributed with the binary package, including share and static libraries, configuration files, header files and documentation. 
+
+### Install the package locally
+If you have a package successfully built you can install it using the following pacman command:
+
+`pacman -U [mingw-w64-*-<name of your package>-*-any.pkg.tar.xz]`
+
+### Test the installed package
+Always test the instaled package with the test cases or programs which were provided with the software package. Normally for a decent software this can be extensive.
+Pay special attention to the configuration files (PKG-CONFIG files) which were produced during the build, and make sure they are not containing hard coded path elements and pointing to the right location.
+
+### Submitting changes to upstream projects
+
 ### Testing with CI
 ### Creating PR to the repository
+
+## Porting existing software packages
 
 ## Common issues and their solution
 
