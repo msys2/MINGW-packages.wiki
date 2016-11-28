@@ -69,10 +69,36 @@ Note that -- contrary to what you might expect -- `base-devel` doesn't contain `
 ### Creating PKGBUILD file
 ### Creating patch file(s)
 ### Build the package
-The build system part of pacman is called `makepkg` for **msys2** and `makepkg-mingw` for **mingw32** and **mingw64**. You execute `makepkg*` from a folder containing, at minimum, a `PKGBUILD` file. Both `makepkg*` and `PKGBUILD` are shell scripts. `PKGBUILD` provides some shell functions, variables and arrays that are used by `makepkg*`. `makepkg-mingw` is a simple wrapper which calls `makepkg` twice, once with specialised environment to do the 32-bit build and once for 64-bit.
+
+Building the package should be carried out in the **msys** subsystem. `makepkg-mingw` manipulates PATH appropriately for you, and can build for 32 and 64 native software.
+
+The build system part of pacman is called `makepkg` for **msys** and `makepkg-mingw` for **mingw32** and **mingw64**. You execute `makepkg*` from a folder containing, at minimum, a `PKGBUILD` file. Both `makepkg*` and `PKGBUILD` are shell scripts. `PKGBUILD` provides some shell functions, variables and arrays that are used by `makepkg*`. `makepkg-mingw` is a simple wrapper which calls `makepkg` twice, once with specialised environment to do the 32-bit build and once for 64-bit.
+
+To build the package, use the following command:
+
+`makepkg-mingw -sLf`
+
+The `-sLf` passed to `makepkg*` means:
+
+| Flag Name        | Flag description                         |
+|------------------|------------------------------------------|
+| `-s, --syncdeps` | Install missing dependencies with pacman |
+| `-L, --log`      | Log package build process                |
+| `-f, --force`    | Overwrite existing package               |
+
+
+If you want to build for just one architecture (e.g. if you're on 32-bit Windows), you'll need to define `MINGW_INSTALLS` in the environment, with either mingw32 or mingw64 as the value, for example:
+
+`MINGW_INSTALLS=mingw32 makepkg-mingw -sLf`
+
+You could export it from `~/.profile` so you don't need to remember it each time:
+
+`export MINGW_INSTALLS=mingw32`
+
+Note that if you want to contribute, we'd appreciate it if you test your packages on both architectures (32 and 64 bits), which is only possible on a 64-bit Windows system. If you can't do that for some reason, we can test your pull requests on a 64-bit system.
 
 ### Inspecting the built package
-After a successful build, inspect all the artifacts in the pkg subfolder. Make sure here you can find all the files which supposed to be distributed with the binary package, including share and static libraries, configuration files, header files and documentation. 
+After a successful build, inspect all the artifacts in the **pkg** subfolder. Make sure here you can find all the files which supposed to be distributed with the binary package, including share and static libraries, configuration files, header files and documentation. 
 
 ### Install the package locally
 If you have a package successfully built you can install it using the following pacman command:
