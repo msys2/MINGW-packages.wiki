@@ -87,7 +87,7 @@ The `-sLf` passed to `makepkg*` means:
 | `-f, --force`    | Overwrite existing package               |
 
 
-If you want to build for just one architecture (e.g. if you're on 32-bit Windows), you'll need to define `MINGW_INSTALLS` in the environment, with either mingw32 or mingw64 as the value, for example:
+If you want to build just for one architecture (e.g. if you're on 32-bit Windows), you'll need to define `MINGW_INSTALLS` in the environment, with either mingw32 or mingw64 as the value, for example:
 
 `MINGW_INSTALLS=mingw32 makepkg-mingw -sLf`
 
@@ -100,6 +100,11 @@ Note that if you want to contribute, we'd appreciate it if you test your package
 ### Inspecting the built package
 After a successful build, inspect all the artifacts in the **pkg** subfolder. Make sure here you can find all the files which supposed to be distributed with the binary package, including share and static libraries, configuration files, header files and documentation. 
 
+Pay special attention to the configuration files which were produced during the build, and make sure they are not containing hard coded path elements and pointing to the right location. Typical config files:
+* `config` files in the `${prefix}/bin` directory, 
+* `PC` files needed for `pkg-config` in the `${prefix}/lib/pkgconfig` directory,
+* cmake files in the `${prefix}/lib/cmake` directory, 
+
 ### Install the package locally
 If you have a package successfully built you can install it using the following pacman command:
 
@@ -107,9 +112,10 @@ If you have a package successfully built you can install it using the following 
 
 ### Test the installed package
 Always test the instaled package with the test cases or programs which were provided with the software package. Normally for a decent software this can be extensive.
-Pay special attention to the configuration files (PKG-CONFIG files) which were produced during the build, and make sure they are not containing hard coded path elements and pointing to the right location.
+
 
 ### Submitting changes to upstream projects
+In case you had to made changes in order to be able to compile and run properly (and hence created patches), please make sure you are submitting proper patches and PRs to the upstream project, and hence upon next release avoid using patches.
 
 ### Testing with CI
 ### Creating PR to the repository
