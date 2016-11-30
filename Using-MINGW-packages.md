@@ -11,11 +11,30 @@ The source from which **msys2** packages are built is located at [MSYS2 reposito
 
 ## Finding package
 
+If you want to find a specific package in the repository (and that package is may or may not be installed on your machine) you can use the following command:
+
+`pacman -Ss <name or part of the name of the package>`
+
+Example:
+
+`$ pacman -Ss openjp`
+
+    mingw32/mingw-w64-i686-openjpeg 1.5.2-7
+        An open source JPEG 2000 codec (mingw-w64)
+    mingw32/mingw-w64-i686-openjpeg2 2.1.0-7
+        An open source JPEG 2000 codec (mingw-w64)
+    mingw64/mingw-w64-x86_64-openjpeg 1.5.2-7
+        An open source JPEG 2000 codec (mingw-w64)
+    mingw64/mingw-w64-x86_64-openjpeg2 2.1.0-7 [installed]
+        An open source JPEG 2000 codec (mingw-w64)
+
 ## Installing a package
 
 ## Installing a specific version of a package
 
 ## Finding dependencies of a package
+
+## Listing the content of a package
 
 ## Finding out which package a file belongs to
 
