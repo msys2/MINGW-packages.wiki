@@ -50,7 +50,66 @@ If you would like to know what has been installed as a part of a specific packag
 
 `pacman -Ql <name or part of the name of the package>`
 
+Example:
+
+`$ pacman -Ql mingw-w64-x86_64-pugixml`
+
+```
+mingw-w64-x86_64-pugixml /mingw64/
+mingw-w64-x86_64-pugixml /mingw64/bin/
+mingw-w64-x86_64-pugixml /mingw64/bin/libpugixml.dll
+mingw-w64-x86_64-pugixml /mingw64/include/
+mingw-w64-x86_64-pugixml /mingw64/include/pugixml-1.8/
+mingw-w64-x86_64-pugixml /mingw64/include/pugixml-1.8/pugiconfig.hpp
+mingw-w64-x86_64-pugixml /mingw64/include/pugixml-1.8/pugixml.hpp
+mingw-w64-x86_64-pugixml /mingw64/lib/
+mingw-w64-x86_64-pugixml /mingw64/lib/cmake/
+mingw-w64-x86_64-pugixml /mingw64/lib/cmake/pugixml/
+mingw-w64-x86_64-pugixml /mingw64/lib/cmake/pugixml/pugixml-config-noconfig.cmake
+mingw-w64-x86_64-pugixml /mingw64/lib/cmake/pugixml/pugixml-config.cmake
+mingw-w64-x86_64-pugixml /mingw64/lib/pkgconfig/
+mingw-w64-x86_64-pugixml /mingw64/lib/pkgconfig/pugixml.pc
+mingw-w64-x86_64-pugixml /mingw64/lib/pugixml-1.8/
+mingw-w64-x86_64-pugixml /mingw64/lib/pugixml-1.8/libpugixml.dll.a
+```
+
+As you can see the package contains:
+* A binary executable library file (libpugixml.dll)
+* A static library (libpugixml.dll.a)
+* 2 header files (pugixml.hpp, pugiconfig.hpp)
+* 2 cmake files
+* And a PKGCONFIG file (pugixml.pc)
+
 ## Finding dependencies of a package
+
+You can use `pactree` to figure out which packages are needed to make a package working properly:
+
+`$ pactree mingw-w64-x86_64-gettext`
+
+```
+mingw-w64-x86_64-gettext
+├─mingw-w64-x86_64-expat
+├─mingw-w64-x86_64-gcc-libs
+│ ├─mingw-w64-x86_64-gmp
+│ ├─mingw-w64-x86_64-libwinpthread-git provides mingw-w64-x86_64-libwinpthread
+│ └─mingw-w64-x86_64-gcc-libgfortran
+│   └─mingw-w64-x86_64-gcc-libs
+└─mingw-w64-x86_64-libiconv
+```
+
+Alternatively you can use `pacman -Qi` to get the list of **direct** dependencies of a package:
+
+`$ pacman -Qi  mingw-w64-x86_64-gettext`
+
+```
+Name            : mingw-w64-x86_64-gettext
+Version         : 0.19.7-1
+Description     : GNU internationalization library (mingw-w64)
+...
+
+Depends On      : mingw-w64-x86_64-expat  mingw-w64-x86_64-gcc-libs
+                  mingw-w64-x86_64-libiconv
+```
 
 ## Finding out which package a file belongs to
 
