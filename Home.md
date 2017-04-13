@@ -25,6 +25,6 @@ The following pages are aiming to give you a quick "crash course" like introduct
 
 [4. Creating MINGW packages](https://github.com/Alexpux/MINGW-packages/wiki/Creating-MINGW-packages)
 
-[5. List of MINGW packages] (https://github.com/Alexpux/MINGW-packages/wiki/Packages)
+[5. List of MINGW packages](https://github.com/Alexpux/MINGW-packages/wiki/Packages)
 
 
