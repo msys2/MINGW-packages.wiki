@@ -749,6 +749,8 @@ LANG=C pacman -Ss | grep '^msys/' -A 1 | sed -r -e 's/\[installed.*\]//' -e 's#^
     Metalink library (mingw-w64)<br/>
 <br/>mingw/<b>mingw-w64-libmicrohttpd</b> 0.9.50-3 <br/>
     GNU libmicrohttpd is a small C library that is supposed to make it easy to run an HTTP server as part of another application (mingw-w64)<br/>
+<br/>mingw/<b>mingw-w64-libmicroutils</b> 4.3.0-1 <br/>
+    Micro cross-platform C library for handling strings, files, regex, hashs, among others (mingw-w64)<br/>
 <br/>mingw/<b>mingw-w64-libmikmod</b> 3.3.8-2<br/>
     A portable sound library (mingw-w64)<br/>
 <br/>mingw/<b>mingw-w64-libmimic</b> 1.0.4-2 <br/>
